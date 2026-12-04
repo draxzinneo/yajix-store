@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Mods e downloads da Yajix Store.">
+  <title>Yajix Store — Mods e downloads</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./" aria-label="Yajix Store início"><span class="brand-mark">Y</span><span>YAJIX<span class="brand-soft"> STORE</span></span></a><nav class="top-nav"><a class="admin-link" href="#community">COMUNIDADE</a><a class="admin-link" href="#admin">ADMIN <span aria-hidden="true">↗</span></a></nav></header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow"><span class="pulse"></span> DOWNLOADS SELECIONADOS</div>
+      <h1 id="hero-title">Seu próximo<br><span class="accent">upgrade começa aqui.</span></h1>
+      <p class="hero-copy">Mods e arquivos escolhidos por Yajix. Acesse os downloads diretamente pelo MediaFire.</p>
+      <p class="static-notice" role="status">Prévia estática do GitHub Pages: o backend ainda não está conectado. Catálogo, contas, perfis e painel ADM ficam indisponíveis até a integração segura da API.</p>
+      <a class="hero-cta" href="#mods">EXPLORAR MODS <span aria-hidden="true">↓</span></a>
+      <div class="hero-orb" aria-hidden="true"></div>
+      <div class="hero-index">YS / 001</div>
+    </section>
+
+    <section class="catalog section-wrap" id="mods" aria-labelledby="mods-title">
+      <div class="section-heading"><div><p class="eyebrow">CATÁLOGO</p><h2 id="mods-title">Mods disponíveis</h2></div><span id="mod-count" class="count-badge">0 ITENS</span></div>
+      <div id="mod-list" class="mod-list" aria-live="polite"><div class="loading-card">Catálogo dinâmico indisponível sem backend/API.</div></div>
+    </section>
+
+    <section class="profile section-wrap" aria-labelledby="profile-title">
+      <div class="profile-card"><div class="avatar" aria-hidden="true">Y</div><div class="profile-info"><p class="eyebrow">PERFIL DO CRIADOR</p><h2 id="profile-title">Yajix <span id="creator-verified" class="verified" title="Verificado com 10.000 seguidores reais" aria-label="Perfil verificado" hidden>✓</span><span class="admin-badge">ADM</span></h2><p class="role"><span class="role-dot"></span> <span id="creator-followers">Dados indisponíveis</span> <span class="profile-divider">/</span> Yajix Store</p></div><div class="profile-stamp" aria-hidden="true">YS<br>OFFICIAL</div></div>
+    </section>
+
+    <section class="community section-wrap" id="community" aria-labelledby="community-title">
+      <div class="section-heading"><div><p class="eyebrow">COMUNIDADE</p><h2 id="community-title">Perfis e seguidores</h2></div><span class="count-badge">SELO A PARTIR DE 10.000</span></div>
+      <div class="account-card">
+        <div id="account-signed-out">
+          <p class="account-note">Contas, verificação de e-mail e seguidores exigem o backend seguro. Nesta cópia estática, os formulários estão desativados; nenhum dado é enviado.</p>
+          <div class="account-forms">
+            <form id="register-form" class="account-form"><h3>Criar conta</h3><label for="reg-email">E-mail</label><input id="reg-email" type="email" required maxlength="254" autocomplete="email"><label for="reg-password">Senha (12–128 caracteres)</label><input id="reg-password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"><button class="button primary full" type="submit">CRIAR E ENVIAR VERIFICAÇÃO</button><p id="register-message" class="form-message" role="status"></p></form>
+            <form id="user-login-form" class="account-form"><h3>Entrar</h3><label for="user-email">E-mail</label><input id="user-email" type="email" required maxlength="254" autocomplete="email"><label for="user-password">Senha</label><input id="user-password" type="password" required maxlength="128" autocomplete="current-password"><button class="button primary full" type="submit">ENTRAR</button><p id="user-login-message" class="form-message" role="status"></p></form>
+            <div id="verification-panel" class="account-form" hidden><h3>Verifique seu e-mail</h3><p class="hint">Link enviado para <strong id="verify-email"></strong>. Abra-o e volte para concluir.</p><button id="check-verification" class="button primary full" type="button">JÁ VERIFIQUEI</button><button id="resend-verification" class="text-button" type="button">Reenviar link</button><p id="verify-message" class="form-message" role="status"></p></div>
+            <form id="complete-profile-form" class="account-form" hidden><h3>Concluir perfil</h3><p class="hint">E-mail verificado: <strong id="profile-email"></strong></p><label for="profile-username">Usuário (3–24 letras, números ou _)</label><input id="profile-username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username"><button class="button primary full" type="submit">CONCLUIR CADASTRO</button><p id="complete-profile-message" class="form-message" role="status"></p></form>
+          </div>
+        </div>
+        <div id="account-signed-in" hidden><div class="dashboard-bar"><p class="dialog-intro">Conectado como <strong id="account-username"></strong>.</p><button id="user-logout" class="text-button" type="button">Sair</button></div></div>
+      </div>
+      <div id="profiles-list" class="profiles-list" aria-live="polite"><p class="hint">Perfis indisponíveis sem backend/API.</p></div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> YAJIX STORE</span><span>LINKS DIRETOS · MEDIAFIRE</span></footer>
+
+  <dialog id="admin-dialog" class="admin-dialog" aria-labelledby="admin-title">
+    <div class="dialog-top"><div><p class="eyebrow">ÁREA PRIVADA</p><h2 id="admin-title">Painel ADM</h2></div><button id="close-admin" class="icon-button" type="button" aria-label="Fechar">×</button></div>
+    <div id="login-view"><p class="dialog-intro">O painel ADM depende do backend seguro e está indisponível nesta versão estática.</p><form id="login-form"><label for="username">Usuário</label><input id="username" name="username" autocomplete="username" value="Yajix" required maxlength="40"><label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button class="button primary full" type="submit">ENTRAR <span>→</span></button><p class="form-message" id="login-message" role="status"></p></form></div>
+    <div id="dashboard-view" hidden><div class="dashboard-bar"><p class="dialog-intro">Sessão administrativa ativa.</p><button id="logout" class="text-button" type="button">Sair</button></div><form id="mod-form"><input type="hidden" id="mod-id"><label for="mod-name">Nome do mod</label><input id="mod-name" required maxlength="80" placeholder="Ex.: Texturas HD"><label for="mod-description">Descrição</label><textarea id="mod-description" rows="3" maxlength="500" placeholder="Resumo curto do arquivo"></textarea><label for="mod-category">Categoria <span class="optional">OPCIONAL</span></label><input id="mod-category" maxlength="40" placeholder="Ex.: Minecraft"><label for="mod-url">Link MediaFire</label><input id="mod-url" type="url" inputmode="url" placeholder="https://www.mediafire.com/file/..." required maxlength="500"><p class="hint">Aceitamos apenas links HTTPS do domínio oficial mediafire.com.</p><button class="button primary full" id="save-mod" type="submit">PUBLICAR MOD <span>→</span></button><button class="text-button cancel-edit" id="cancel-edit" type="button" hidden>Cancelar edição</button><p class="form-message" id="mod-message" role="status"></p></form><div class="admin-list-title">SEUS MODS</div><div id="admin-mod-list" class="admin-mod-list"></div></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
